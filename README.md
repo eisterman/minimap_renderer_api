@@ -1,4 +1,4 @@
-## Minimap Renderer
+## Minimap Renderer Original Readme
 
 ![Tests](https://github.com/WoWs-Builder-Team/minimap_renderer/actions/workflows/tests.yml/badge.svg)
 
@@ -28,13 +28,100 @@ Try it on in [Google Colab](https://colab.research.google.com/drive/1OyomQe5pHaD
 4. You're all set.
 
 ### Usage
+
+There are two ways to use the Minimap Renderer:
+
+#### 1. Command Line Interface (CLI)
+
 Replays can be rendered with `render` module. The full usage is:
-```
+```bash
 python -m render --replay <replay_path>
 ```
 This will create a `.mp4` file from your replay file.
 
 Since the renderer is installed to a virtual environment, you need to activate it once before you render. Once activated, you can render any replay file as long as it is a valid replay file.
+
+#### 2. Flask Web API
+
+The Minimap Renderer also provides a Flask-based web API for uploading replays and downloading generated videos via HTTP endpoints.
+
+**Quick Start:**
+
+1. Install dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+2. Set up environment variables:
+```bash
+# Copy the example environment file
+cp .env.example .env
+
+# Edit .env and set your API key
+export API_KEY="your-secret-api-key-here"
+```
+
+3. Run the Flask server:
+```bash
+# Development mode
+python -m src.app
+
+# Production mode with gunicorn
+gunicorn -w 4 -b 0.0.0.0:5000 src.app:app
+```
+
+4. Upload a replay via API:
+```bash
+curl -X POST \
+  -H "X-API-Key: your-secret-api-key-here" \
+  -F "file=@replay.wowsreplay" \
+  http://localhost:5000/api/render
+```
+
+**API Endpoints:**
+
+- `GET /health` - Health check (no authentication required)
+- `POST /api/render` - Upload and process a replay file
+- `GET /uploads/<filename>` - Download uploaded replay files
+- `GET /outputs/<filename>` - Download generated videos or builds JSON
+
+For detailed API documentation, see [API.md](API.md).
+
+**Docker Deployment:**
+
+The easiest way to run the API is using Docker:
+
+```bash
+# Build the Docker image
+docker build -t minimap-renderer-api .
+
+# Run the container
+docker run -d \
+  -p 5000:5000 \
+  -e API_KEY="your-secret-api-key-here" \
+  -v $(pwd)/uploads:/app/uploads \
+  -v $(pwd)/outputs:/app/outputs \
+  --name minimap-renderer \
+  minimap-renderer-api
+```
+
+**Environment Variables:**
+
+| Variable | Required | Default | Description |
+|----------|----------|---------|-------------|
+| `API_KEY` | **Yes** | - | Authentication key for API access |
+| `FLASK_ENV` | No | `production` | Flask environment (development/production) |
+| `PORT` | No | `5000` | Server port |
+| `MAX_CONTENT_LENGTH` | No | `104857600` | Max file upload size in bytes (100MB) |
+| `UPLOAD_FOLDER` | No | `uploads` | Directory for uploaded replay files |
+| `OUTPUT_FOLDER` | No | `outputs` | Directory for generated videos |
+
+**Security Notes:**
+
+- All API endpoints (except `/health`) require authentication via `X-API-Key` header
+- Generate a secure API key using: `python -c "import secrets; print(secrets.token_urlsafe(32))"`
+- Always use HTTPS in production
+- Consider implementing rate limiting for production deployments
 
 ### License
 

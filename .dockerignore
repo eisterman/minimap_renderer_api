@@ -1,0 +1,66 @@
+# Git
+.git
+.gitignore
+.github
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing
+.tox/
+.pytest_cache/
+.coverage
+htmlcov/
+.hypothesis/
+
+# Documentation
+*.md
+!README.md
+!API.md
+
+# Data directories (will be mounted as volumes)
+/uploads/*
+/outputs/*
+/replays/*
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+code_testing/
+scratch/
+*.mp4
+*.csv
+*.dat
+wowsunpack.exe
+
+# Keep directory structure
+!uploads/.gitkeep
+!outputs/.gitkeep

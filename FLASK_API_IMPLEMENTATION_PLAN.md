@@ -24,12 +24,12 @@ The API key is loaded from the environment variable `API_KEY` at startup.
 
 ```
 minimap_renderer_api/
-├── app.py                          # New Flask application entry point
 ├── Dockerfile                      # Docker container configuration
 ├── .env.example                    # Example environment variables
 ├── uploads/                        # Uploaded replay files storage
 ├── outputs/                        # Generated videos and JSON files
 ├── src/
+│   ├── app.py                      # New Flask application entry point
 │   └── render.py                   # Existing CLI tool (unchanged)
 └── requirements.txt                # Updated with Flask dependencies
 ```
@@ -110,7 +110,7 @@ Create:
 ### Task 3: Create Flask application entry point
 **Status:** Pending
 
-Create `app.py` with:
+Create `src/app.py` with:
 - Flask app initialization
 - Configuration variables (upload folder, max file size, allowed extensions)
 - Environment variable loading (API_KEY)
@@ -261,7 +261,7 @@ Create Dockerfile that:
 export API_KEY="your-secret-api-key-here"
 
 # Start the Flask server
-python app.py
+python -m src.app
 
 # Upload and process a replay
 curl -X POST \

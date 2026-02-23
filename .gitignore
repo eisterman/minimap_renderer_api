@@ -171,3 +171,7 @@ code_testing/
 .coveragerc
 /replays/team*.wowsreplay
 wowsunpack.exe
+
+# Flask API directories
+/uploads/
+/outputs/
