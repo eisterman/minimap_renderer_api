@@ -6,10 +6,12 @@ Provides HTTP endpoints for uploading replays and downloading generated videos.
 import json
 import os
 import uuid
+from datetime import datetime, timezone
 from functools import wraps
 from pathlib import Path
 
 from flask import Flask, jsonify, request, send_from_directory
+from flask_cors import CORS
 from werkzeug.utils import secure_filename
 
 from renderer.render import Renderer
@@ -18,6 +20,9 @@ from replay_parser import ReplayParser
 
 # Initialize Flask app
 app = Flask(__name__)
+
+# Enable CORS (allow all origins)
+CORS(app)
 
 # Configuration
 app.config["UPLOAD_FOLDER"] = os.getenv("UPLOAD_FOLDER", "uploads")
@@ -174,6 +179,40 @@ def render_replay():
         return jsonify(
             {"status": "error", "message": f"Error processing replay: {str(e)}"}
         ), 500
+
+
+def _list_folder(folder_path: str) -> list[dict]:
+    """Return a list of file info dicts for every file in *folder_path*."""
+    folder = Path(folder_path)
+    entries = []
+    for item in sorted(folder.iterdir()):
+        if item.is_file():
+            mtime = item.stat().st_mtime
+            entries.append(
+                {
+                    "filename": item.name,
+                    "last_modified": datetime.fromtimestamp(
+                        mtime, tz=timezone.utc
+                    ).isoformat(),
+                }
+            )
+    return entries
+
+
+@app.route("/uploads/", methods=["GET"])
+@require_api_key
+def list_uploads():
+    """List all uploaded replay files with their last-modified timestamp."""
+    files = _list_folder(app.config["UPLOAD_FOLDER"])
+    return jsonify({"status": "success", "files": files}), 200
+
+
+@app.route("/outputs/", methods=["GET"])
+@require_api_key
+def list_outputs():
+    """List all generated output files with their last-modified timestamp."""
+    files = _list_folder(app.config["OUTPUT_FOLDER"])
+    return jsonify({"status": "success", "files": files}), 200
 
 
 @app.route("/uploads/<filename>", methods=["GET"])

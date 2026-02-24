@@ -50,7 +50,7 @@ ENV FLASK_ENV=production \
     OUTPUT_FOLDER=/app/outputs
 
 # Health check
-HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
+HEALTHCHECK --interval=600s --timeout=10s --start-period=40s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')" || exit 1
 
 WORKDIR /app/src

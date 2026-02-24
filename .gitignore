@@ -175,3 +175,5 @@ wowsunpack.exe
 # Flask API directories
 /uploads/
 /outputs/
+/src/uploads/
+/src/outputs/

@@ -37,6 +37,7 @@ langdetect==1.0.9
 setuptools==53.1.0
 # Flask API dependencies
 Flask>=2.3.0
+flask-cors>=6.0.2
 Werkzeug>=2.3.0
 gunicorn>=21.2.0
 python-dotenv>=1.0.0
