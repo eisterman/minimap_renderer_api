@@ -61,14 +61,14 @@ def require_api_key(f):
                 f"Authentication failed: Missing API key from {request.remote_addr}"
             )
             return jsonify(
-                {"status": "error", "message": "Missing X-API-Key header"}
+                {"status": "error", "message": "Unauthorized"}
             ), 401
 
         if api_key != app.config["API_KEY"]:
             LOGGER.warning(
                 f"Authentication failed: Invalid API key from {request.remote_addr}"
             )
-            return jsonify({"status": "error", "message": "Invalid API key"}), 401
+            return jsonify({"status": "error", "message": "Unauthorized!"}), 401
 
         return f(*args, **kwargs)
 
