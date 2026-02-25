@@ -3,6 +3,7 @@ This script should be placed in the root of a WoWS installation.
 It will generate and populate res_extract.
 
 Make sure you have the unpacker:
+https://github.com/wowsinfo/WOWSUnpackTool
 https://forum.worldofwarships.eu/topic/113847-all-wows-unpack-tool-unpack-game-client-resources/
 """
 
@@ -38,13 +39,13 @@ def main(bin_num):
     include = [i for pattern in UNPACK_LIST for i in ("-I", pattern)]
     exclude = [i for pattern in EXCLUDE_LIST for i in ("-X", pattern)]
 
-    subprocess.run(["wowsunpack.exe", "-x", idx_path,
+    subprocess.run(["./wowsunpack.exe", "-x", idx_path,
                     "-p", pkg_path,
                     "-o", OUTPUT_NAME,
                     *include, *exclude])
 
-    texts_src = fr"{bin_path}\res\texts"
-    texts_dest = fr"{OUTPUT_NAME}\texts"
+    texts_src = fr"bin/{bin_num}/res/texts"
+    texts_dest = fr"{OUTPUT_NAME}/texts"
     shutil.copytree(texts_src, texts_dest)
 
     print("Extraction complete.")
